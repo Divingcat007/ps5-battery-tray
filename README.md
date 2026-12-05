@@ -15,7 +15,3 @@ Windows 任务栏托盘小工具：实时显示手柄电量，支持 DualSense �
 ## 使用
 
 双击对应版本的 exe 即可运行，无需安装。
-
-## 标签
-
-在仓库 Settings → Topics 中添加 `gamepad` 标签，即可出现在 https://github.com/topics/gamepad 话题页。
