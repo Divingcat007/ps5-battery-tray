@@ -3,53 +3,34 @@ chcp 65001 >nul
 cd /d "%~dp0"
 
 echo ============================================
-echo   PS5 手柄电量托盘工具 - Gitee 一键发布
-echo   （国内直连，无需加速器）
+echo   PS5 手柄电量托盘工具 - 推送到 Gitee
 echo ============================================
 echo.
-
-where git >nul 2>&1
-if errorlevel 1 (
-    echo [错误] 未安装 git。
-    pause
-    exit /b 1
-)
-
-echo 请确认已注册 Gitee 账号并新建了空仓库。
-echo 仓库地址形如：https://gitee.com/你的用户名/ps5-battery-tray.git
+echo 仓库地址: https://gitee.com/ps5-battery-tray/ps5-battery-tray.git
 echo.
-set /p REPO=请输入你的 Gitee 仓库地址:
-
-if "%REPO%"=="" (
-    echo [错误] 地址不能为空。
-    pause
-    exit /b 1
-)
-
+echo 如果弹出登录框：
+echo   用户名: 你的 Gitee 用户名（登录用的那个，不是昵称）
+echo   密码:   私人令牌（不是账号密码）
 echo.
-echo [1/4] 初始化 git 仓库...
-if not exist ".git" git init
+echo --------------------------------------------
+echo  还没令牌？先做这一步：
+echo  打开 https://gitee.com/profile/personal_access_tokens
+echo  点「生成新令牌」，勾选 projects 权限，复制令牌备用
+echo --------------------------------------------
+echo.
+pause
 
-echo [2/4] 配置 git 用户信息...
-git config user.name "Battery Tray Contributor"
-git config user.email "contributor@example.com"
-
-echo [3/4] 添加文件并提交...
-git add README.md "发布说明.md" "PS5 + G7 Pro 双手柄_v1.1.0.exe" "PS5手柄电量_v1.0.9.exe" "PS5手柄电量_v1.0.8.exe"
-git commit -m "PS5 + G7 Pro 手柄电量托盘工具 v1.0.8-v1.1.0"
-
-echo [4/4] 推送到 Gitee...
-git remote add origin "%REPO%" 2>nul
-if errorlevel 1 git remote set-url origin "%REPO%"
+git remote add origin "https://gitee.com/ps5-battery-tray/ps5-battery-tray.git" 2>nul
+if errorlevel 1 git remote set-url origin "https://gitee.com/ps5-battery-tray/ps5-battery-tray.git"
 git branch -M main
 git push -u origin main
 
 if errorlevel 1 (
     echo.
-    echo [提示] 推送失败，请检查：
-    echo   1. 仓库地址是否正确（https 开头，.git 结尾）
-    echo   2. 弹出登录框时输入 Gitee 账号密码
-    echo   3. 仓库是否已创建且为空
+    echo [推送失败] 常见原因：
+    echo   1. 用户名/令牌填错 — 用户名是登录用的，不是昵称"潜水的猫猫"
+    echo   2. 令牌没勾 projects 权限
+    echo   3. 仓库不是空的（建仓库时勾了 README）
     echo.
     pause
     exit /b 1
@@ -57,7 +38,8 @@ if errorlevel 1 (
 
 echo.
 echo ============================================
-echo   发布成功！打开你的 Gitee 仓库页面即可看到三个版本 exe。
+echo   发布成功！
+echo   打开 https://gitee.com/ps5-battery-tray/ps5-battery-tray 查看
 echo ============================================
 echo.
 pause
